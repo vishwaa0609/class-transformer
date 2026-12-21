@@ -217,9 +217,9 @@ describe('custom transformation decorator', () => {
         public age: number;
       }
       model = plainToInstance(Person, json);
-      expect(model instanceof Person);
-      expect(model.address instanceof Address);
-      model.hobbies.forEach((hobby: Hobby) => expect(hobby instanceof Hobby && hobby.type === 'sport'));
+      expect(model instanceof Person).toBe(true);
+      expect(model.address instanceof Address).toBe(true);
+      model.hobbies.forEach((hobby: Hobby) => expect(hobby instanceof Hobby && hobby.type === 'sport').toBe(true));
     }).not.toThrow();
   });
 
